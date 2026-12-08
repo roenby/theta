@@ -58,7 +58,7 @@ export default defineMessages({
       "Lader gruppens administratorer hente en gruppechat fra Facebook Messenger ind i gruppens chat — én gang, mens chatten er tom. Slår den fra, forsvinder import-siden; chatten og det importerede bliver.",
     facebookImport: "Flyt fra Facebook",
     facebookImportIntro:
-      "Lader gruppens medlemmer flytte deres egne opslag og kommentarer hertil fra gruppen på Facebook. Kommentarer til andre venter, til de også er flyttet og har sagt ja. Slår den fra, forsvinder siden; det flyttede bliver.",
+      "Lader gruppens medlemmer flytte deres egne opslag og kommentarer hertil fra gruppen på Facebook. Kommentarer til andre venter, til de også er flyttet, og bliver så sat ind af sig selv. Slår den fra, forsvinder siden; det flyttede bliver.",
     turnOff: "Slå fra",
     turnOn: "Slå til",
 
@@ -147,7 +147,7 @@ export default defineMessages({
       "Lets the group's admins bring a group chat from Facebook Messenger into the group's chat — once, while the chat is empty. Turn it off and the import page disappears; the chat and what was imported stay.",
     facebookImport: "Move from Facebook",
     facebookImportIntro:
-      "Lets the group's members move their own posts and comments here from the group on Facebook. Comments on others wait until those people have moved too and said yes. Turn it off and the page disappears; what was moved stays.",
+      "Lets the group's members move their own posts and comments here from the group on Facebook. Comments on others wait until those people have moved too, and are then placed automatically. Turn it off and the page disappears; what was moved stays.",
     turnOff: "Turn off",
     turnOn: "Turn on",
 
@@ -238,7 +238,7 @@ export default defineMessages({
       "Lets the group's admins bring a group chat from Facebook Messenger into the group's chat — once, while the chat is empty. Turn it off and the import page disappears; the chat and what was imported stay.",
     facebookImport: "Move from Facebook",
     facebookImportIntro:
-      "Lets the group's members move their own posts and comments here from the group on Facebook. Comments on others wait until those people have moved too and said yes. Turn it off and the page disappears; what was moved stays.",
+      "Lets the group's members move their own posts and comments here from the group on Facebook. Comments on others wait until those people have moved too, and are then placed automatically. Turn it off and the page disappears; what was moved stays.",
     turnOff: "Qamikkiuk",
     turnOn: "Ikikkiuk",
 

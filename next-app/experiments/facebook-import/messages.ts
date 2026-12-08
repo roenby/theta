@@ -193,7 +193,7 @@ const da = {
   saving: "Gemmer …",
   cancel: "Annuller",
 
-  waitingTitle: (n: number) => `Kun du kan se det: ${n} kommentarer venter`,
+  waitingTitle: (n: number) => `Kun du kan se det: ${n === 1 ? "1 kommentar" : `${n} kommentarer`} venter`,
   waitingIntro: "De hører til i andres samtaler, så kun du kan se dem, indtil de andre er flyttet. Navnene står kun her på din enhed. Theta kender dem kun som koder.",
   someone: "En person",
   statusAbsent: "er ikke flyttet endnu",
@@ -385,7 +385,7 @@ const en: M = {
   removing: "Removing …",
   saving: "Saving …",
   cancel: "Cancel",
-  waitingTitle: (n) => `Only you can see this: ${n} comments waiting`,
+  waitingTitle: (n) => `Only you can see this: ${n === 1 ? "1 comment" : `${n} comments`} waiting`,
   waitingIntro: "They belong in other people's conversations, so only you can see them until those people have moved. The names are only here on your device. Theta knows them only as codes.",
   someone: "Someone",
   statusAbsent: "has not moved yet",
