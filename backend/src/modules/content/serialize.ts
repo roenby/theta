@@ -674,6 +674,8 @@ export function serializePostCard(
     viaApp: extras.viaApp ?? null,
     appCard: extras.appCard ?? null,
     ...(extras.event ? { event: extras.event } : {}),
+    // Experiment `facebook_import`.
+    ...(row.importedFromFacebook ? { importedFrom: "facebook" as const } : {}),
 
     createdAt: row.createdAt.toISOString(),
     publishedAt: row.publishedAt ? row.publishedAt.toISOString() : null,

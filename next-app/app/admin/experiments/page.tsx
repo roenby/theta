@@ -56,6 +56,8 @@ const GROUP_FEATURE_TEXT = [
   { feature: "group_bots", label: "groupBots", intro: "groupBotsIntro" },
   // OSO-1016 — see experiments/messenger-import/README.md.
   { feature: "messenger_import", label: "messengerImport", intro: "messengerImportIntro" },
+  // See experiments/facebook-import/README.md.
+  { feature: "facebook_import", label: "facebookImport", intro: "facebookImportIntro" },
 ] as const;
 
 /**

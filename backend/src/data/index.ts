@@ -28,6 +28,7 @@ export * as groupReportsRepo from "./group-reports.ts";
 export * as groupFollowsRepo from "./group-follows.ts";
 export * as groupChatRepo from "./group-chat.ts";
 export * as messengerImportRepo from "./messenger-import.ts";
+export * as facebookImportRepo from "./facebook-import.ts";
 export * as dmKeysRepo from "./dm-keys.ts";
 export * as moderationRepo from "./moderation.ts";
 export * as healthRepo from "./health.ts";

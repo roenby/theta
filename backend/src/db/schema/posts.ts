@@ -22,6 +22,7 @@ import { users } from "./users.ts";
 import { broadcasts } from "./broadcasts.ts";
 import { connectedApps } from "./interop.ts";
 import { events } from "./events.ts";
+import { fbImports } from "./facebook-import.ts";
 
 /**
  * A post or a comment. There is no distinction: a comment is a post with a
@@ -134,6 +135,13 @@ export const posts = pgTable(
      * every ordinary post.
      */
     eventId: fk().references((): AnyPgColumn => events.id, { onDelete: "cascade" }),
+
+    /**
+     * Brought over from Facebook by its author (the `facebook_import` group
+     * experiment, drizzle/0183). Undoing the import deletes exactly these rows.
+     * NULL for every post written in Theta.
+     */
+    fbImportId: fk().references((): AnyPgColumn => fbImports.id, { onDelete: "cascade" }),
 
     /** Feed ordering: creation time, bumped by a new reply. Top-level only. */
     bumpedAt: ts()

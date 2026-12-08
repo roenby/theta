@@ -176,6 +176,12 @@ export interface FeedPostRow {
    */
   eventId?: number | null;
   /**
+   * Experiment `facebook_import`: the post was moved from a Facebook group
+   * (`posts.fb_import_id`). Optional for the same reason as `eventId`: only
+   * `hydrateFeed` selects it.
+   */
+  importedFromFacebook?: boolean;
+  /**
    * OSO-1643: the event whose discussion this post is in, and whether it is
    * a groupless one; `null` (or absent, from a reader that never serves an
    * event post) for a post in a group. See `discussionEventSql`.
@@ -2004,6 +2010,7 @@ async function hydrateFeed(
       ...authorColumns,
       broadcastId: posts.broadcastId,
       eventId: posts.eventId,
+      importedFromFacebook: sql<boolean>`${posts.fbImportId} IS NOT NULL`,
       // From the JOINED row, not `broadcasts.parent_group_id`: the join is
       // filtered by `groupListed` (below), so a Skjult parent the viewer is
       // not in names neither its name nor its id on the badge (OSO-932).

@@ -20,6 +20,7 @@ import { useT } from "@/lib/i18n/client";
 import m from "@/lib/i18n/messages/groups";
 import { Card } from "@/components/ui/Card";
 import { ASIDE_COLUMN } from "@/components/pageColumns";
+import { FacebookImportBanner } from "@/experiments/facebook-import/Banner";
 
 /**
  * THE FIRST SCREEN ON /api/v1 — spec §4.2
@@ -184,6 +185,8 @@ export default function GroupFeedClient({
       <div className="flex-1 min-w-0 space-y-4">
         {/* Admins of a group still under five (OSO-1555): "Inviter folk", to the share view. */}
         <InvitePeopleCard group={group} />
+        {/* The `facebook_import` experiment: members only; nothing unless it is on and they have not moved yet. */}
+        {group.viewerMembership?.status === "active" && <FacebookImportBanner slug={slug} />}
         {/* The order sits between the write box and the posts with the same
             4px above it as below (Thea, 2026-11-05). Gaps only, never a
             negative margin: its box must not reach into a card. */}

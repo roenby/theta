@@ -429,6 +429,8 @@ describe("GET /api/v1/openapi.json", () => {
       "/groups/{ref}/documents/folders/{id}",
       "/groups/{ref}/emojis",
       "/groups/{ref}/emojis/{shortcode}",
+      "/groups/{ref}/facebook-import",
+      "/groups/{ref}/facebook-import/settings",
       "/groups/{ref}/flags",
       "/groups/{ref}/follow",
       "/groups/{ref}/hidden-posts",

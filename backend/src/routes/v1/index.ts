@@ -26,6 +26,7 @@ import { messageRoutes } from "./messages.ts";
 import { moderationRoutes } from "./moderation.ts";
 import { newsRoutes } from "../../experiments/news/routes.ts";
 import { messengerImportRoutes } from "../../experiments/messenger-import/routes.ts";
+import { facebookImportRoutes } from "../../experiments/facebook-import/routes.ts";
 import { callRoutes } from "../../experiments/calls/routes.ts";
 import { groupChatRoutes } from "./group-chat.ts";
 import { metaRoutes } from "./meta.ts";
@@ -162,6 +163,7 @@ export async function apiV1Routes(app: FastifyInstance): Promise<void> {
   await app.register(newsRoutes);
   await app.register(groupChatRoutes);
   await app.register(messengerImportRoutes);
+  await app.register(facebookImportRoutes);
   // OSO-1655: calls in DMs, experiment `calls`.
   await app.register(callRoutes);
   /**

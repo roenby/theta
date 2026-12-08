@@ -49,6 +49,8 @@ thread the admin picks, and only its files, are ever sent. Spec:
 - `next-app/app/beskeder/__tests__/MessageBubble.test.tsx`, `ConversationThread.test.tsx`, `next-app/lib/hooks/__tests__/useConversationThread.test.tsx` — fixtures carry `importedAuthorName: null` — keep while the field is on the wire
 - `next-app/ratchets.json` — `lib/facebook.ts` is in `i18nIgnoreFiles`: its Danish strings are Facebook's own system lines, matched, never shown — remove the entry
 - `mobile/src/dm/` — the native thread renders the imported name (OSO-1022) — as for the web bubble
+- `next-app/experiments/facebook-import/__tests__/export.test.ts` — the Facebook group import's tests build their zips with `makeZip` — move `makeZip` with the two files below
+- `next-app/experiments/facebook-import/lib/export.ts` — the Facebook group import reads its exports with `lib/zip.ts` and `fixMojibake` from `lib/facebook.ts` — before deleting this folder, move those two files to `next-app/lib/` and point that import there
 
 ## Removing it
 

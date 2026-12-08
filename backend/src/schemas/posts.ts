@@ -722,6 +722,12 @@ export const PostCardSchema = z
      */
     appCard: AppCardSchema.nullable().optional(),
     /**
+     * Experiment `facebook_import`: the post was moved from a Facebook group
+     * by its author. Absent otherwise. The client marks it, because comments
+     * from members who have not moved are missing from it.
+     */
+    importedFrom: z.literal("facebook").optional(),
+    /**
      * OSO-1209: the event this post announces — drawn as the event's card,
      * with Deltager / Interesseret, instead of the body. ABSENT on every
      * ordinary post, and on an announcement whose event this viewer may not

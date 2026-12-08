@@ -21,6 +21,7 @@ export * from "./events.ts";
 export * from "./conversations.ts";
 export * from "./calls.ts";
 export * from "./messenger-import.ts";
+export * from "./facebook-import.ts";
 export * from "./moderation.ts";
 export * from "./notifications.ts";
 export * from "./idempotency.ts";

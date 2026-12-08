@@ -12,6 +12,7 @@ import { VerificationBadge } from "./interop/VerificationBadge";
 import { AppCard } from "./interop/AppCard";
 import { AppLogo } from "./interop/AppLogo";
 import { ViaAppChip } from "./interop/ViaAppChip";
+import { FromFacebookMark } from "@/experiments/facebook-import/FromFacebookMark";
 import { HiddenChip } from "./HiddenChip";
 import { EventFeedCard } from "./EventFeedCard";
 import { GroupTab } from "./GroupTab";
@@ -1471,6 +1472,12 @@ function PostCardBody({
           />
         )}
       </div>
+
+      {/* Experiment `facebook_import`: comments from members who have not
+          moved are missing from a moved post, and the card says so. */}
+      {post.importedFrom === "facebook" && (
+        <FromFacebookMark className={row ? "mt-1 mb-2 max-w-xl px-gutter" : "mb-2 px-gutter"} />
+      )}
 
       {/* Contracts §4.1: a connected app's card, right under the body —
           capped and at the left in a channel, like the polls below. */}
