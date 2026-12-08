@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { isThetaError } from "@theta/api-client";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
@@ -63,6 +63,17 @@ function writeFormer(groupId: number, names: string[]) {
   }
 }
 
+/** A heading that takes focus when its part of the page has just replaced another. */
+function useFocusOnArrival(arrived: boolean) {
+  const ref = useRef<HTMLHeadingElement>(null);
+  // As it was when the part appeared: put there by a move or an undo, or not.
+  const [onMount] = useState(arrived);
+  useEffect(() => {
+    if (onMount) ref.current?.focus();
+  }, [onMount]);
+  return ref;
+}
+
 /** A short list, as the page's texts give them. */
 function Bullets({ items }: { items: string[] }) {
   return (
@@ -88,6 +99,16 @@ export default function ImportPage({ slug }: { slug: string }) {
   useTitle(group ? t.title(group.name) : undefined);
   const state = useFacebookImport(slug);
   const after = useAfterWrite(slug);
+  // Moving (or undoing) swaps the steps for the summary, or back, and the
+  // button that had focus goes with them: take keyboard and screen reader to
+  // the new part's heading then, and only then, not on an ordinary visit.
+  const moved = state.data ? !!state.data.mine : null;
+  const [shown, setShown] = useState(moved);
+  const [arrived, setArrived] = useState(false);
+  if (moved !== shown) {
+    setShown(moved);
+    setArrived(shown !== null && moved !== null);
+  }
 
   const frame = (body: React.ReactNode) => (
     <div className="mx-auto max-w-3xl space-y-4 p-4">
@@ -127,9 +148,9 @@ export default function ImportPage({ slug }: { slug: string }) {
       </div>
       {s.cancelledAt && !s.isAdmin && <Notice tone="warning">{t.cancelledShown}</Notice>}
       {s.mine ? (
-        <DoneView slug={slug} groupId={group.id} state={s} onDone={after} shownDate={shownDate} />
+        <DoneView slug={slug} groupId={group.id} state={s} onDone={after} shownDate={shownDate} arrived={arrived} />
       ) : s.cancelledAt ? null : (
-        <Steps slug={slug} groupId={group.id} groupName={group.name} state={s} onDone={after} shownDate={shownDate} shownInstant={shownInstant} />
+        <Steps slug={slug} groupId={group.id} groupName={group.name} state={s} onDone={after} shownDate={shownDate} shownInstant={shownInstant} arrived={arrived} />
       )}
     </>,
   );
@@ -389,8 +410,9 @@ function Limit({ slug, current, onDone }: { slug: string; current: string | null
   );
 }
 
-function DoneView(props: { slug: string; groupId: number; state: FacebookImportState; onDone: Done; shownDate: (d: string) => string }) {
+function DoneView(props: { slug: string; groupId: number; state: FacebookImportState; onDone: Done; shownDate: (d: string) => string; arrived: boolean }) {
   const t = useT(m);
+  const heading = useFocusOnArrival(props.arrived);
   const [confirming, setConfirming] = useState(false);
   const [busy, setBusy] = useState(false);
   const names = useMemo(() => rememberedNames(props.groupId), [props.groupId]);
@@ -417,7 +439,9 @@ function DoneView(props: { slug: string; groupId: number; state: FacebookImportS
   return (
     <>
       <Card className="space-y-3 p-4">
-        <h2 className="text-sm font-semibold text-foreground">{t.doneTitle}</h2>
+        <h2 ref={heading} tabIndex={-1} className="text-sm font-semibold text-foreground focus:outline-none">
+          {t.doneTitle}
+        </h2>
         <p className="text-sm text-foreground">{t.doneSummary(mine.postCount, mine.commentCount, mine.mediaCount)}</p>
         {mine.waitingCount > 0 && (
           <p className="text-sm text-foreground">{t.donePlaced(mine.placedCount, mine.waitingCount, mine.guessedCount)}</p>
@@ -545,8 +569,9 @@ function FormerNames(props: { slug: string; groupId: number; keyForCodes: string
   );
 }
 
-function Steps(props: { slug: string; groupId: number; groupName: string; state: FacebookImportState; onDone: Done } & Shown) {
+function Steps(props: { slug: string; groupId: number; groupName: string; state: FacebookImportState; onDone: Done; arrived: boolean } & Shown) {
   const t = useT(m);
+  const heading = useFocusOnArrival(props.arrived);
   const locale = useLocale();
   const limits = useUploadLimits();
   const [exp, setExp] = useState<FbExport | null>(null);
@@ -659,7 +684,9 @@ function Steps(props: { slug: string; groupId: number; groupName: string; state:
   return (
     <>
       <Card className="space-y-3 p-4">
-        <h2 className="text-sm font-semibold text-foreground">{t.step1}</h2>
+        <h2 ref={heading} tabIndex={-1} className="text-sm font-semibold text-foreground focus:outline-none">
+          {t.step1}
+        </h2>
         <p className="text-sm text-muted-foreground">{t.howTo}</p>
         {/* Facebook's own address for "Export your information" (Meta's data portability docs). */}
         <a
@@ -684,7 +711,7 @@ function Steps(props: { slug: string; groupId: number; groupName: string; state:
         </label>
         {reading && <p role="status" className="text-sm text-muted-foreground">{t.reading}</p>}
         {exp?.me && <p className="text-sm text-muted-foreground">{t.exportOf(exp.me)}</p>}
-        {exp && tooOld && closedAt && <Notice tone="warning">{t.oldDownload(props.shownDate(tooOld), props.shownInstant(closedAt))}</Notice>}
+        {exp && tooOld && closedAt && <Notice tone="warning" role="status">{t.oldDownload(props.shownDate(tooOld), props.shownInstant(closedAt))}</Notice>}
         {problem && !plan && <Notice tone="destructive" role="alert">{problem}</Notice>}
       </Card>
 
@@ -754,7 +781,7 @@ function Steps(props: { slug: string; groupId: number; groupName: string; state:
           <h2 className="text-sm font-semibold text-foreground">{t.step3}</h2>
           <Checkbox label={t.consent} checked={consent} disabled={busy} onChange={(e) => setConsent(e.target.checked)} />
           {problem && <Notice tone="destructive" role="alert">{problem}</Notice>}
-          {mediaFailed > 0 && <Notice tone="warning">{t.mediaFailed(mediaFailed)}</Notice>}
+          {mediaFailed > 0 && <Notice tone="warning" role="status">{t.mediaFailed(mediaFailed)}</Notice>}
           <div className="flex flex-wrap items-center gap-3">
             <Button disabled={!consent || busy || plan.posts.length + plan.comments.length + plan.waiting.length === 0} onClick={() => void move()}>
               {t.move}
