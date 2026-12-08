@@ -16,6 +16,7 @@ export default defineMessages({
     navSettings: "Gruppeindstillinger",
     navBot: "Bot",
     navMessenger: "Messenger-import",
+    navFacebookImport: "Flyt fra Facebook",
     navSubgroups: "Undergrupper",
     navTabs: "Faner",
     navGroupChat: "Gruppechat",
@@ -29,6 +30,7 @@ export default defineMessages({
     descSettings: "Navn, beskrivelse, synlighed, regler og sletning af gruppen.",
     descBot: "En AI-assistent, der kan svare i gruppen.",
     descMessenger: "Hent en Messenger-samtale ind i gruppens chat.",
+    descFacebookImport: "Siden, hvor gruppen flytter fra Facebook: tjekliste, status og afbrydelse.",
     descSubgroups: "Opret og organisér grupper under denne.",
     descTabs: "Vælg hvilke faner gruppen viser, fx begivenheder og dokumenter.",
     descGroupChat: "Slå gruppens chat til, og vælg om nye opslag og begivenheder deles i den.",
@@ -52,6 +54,7 @@ export default defineMessages({
     navSettings: "Group settings",
     navBot: "Bot",
     navMessenger: "Messenger import",
+    navFacebookImport: "Move from Facebook",
     navSubgroups: "Subgroups",
     navTabs: "Tabs",
     navGroupChat: "Group chat",
@@ -65,6 +68,7 @@ export default defineMessages({
     descSettings: "The group's name, description, visibility, rules and deletion.",
     descBot: "An AI assistant that can reply in the group.",
     descMessenger: "Bring a Messenger conversation into the group's chat.",
+    descFacebookImport: "The page where the group moves from Facebook: checklist, progress and cancelling.",
     descSubgroups: "Create and organise groups under this one.",
     descTabs: "Choose which tabs the group shows, such as events and documents.",
     descGroupChat: "Turn on the group's chat, and choose whether new posts and events are shared in it.",
@@ -90,6 +94,7 @@ export default defineMessages({
     navBot: "Botti",
     // Not yet reviewed in Greenlandic (OSO-1016 experiment; review: OSO-1031) — Danish until it is.
     navMessenger: "Oqariartuutinit aasaq",
+    navFacebookImport: "Flyt fra Facebook",
     navSubgroups: "Eqimattat ataaniittut",
     navTabs: "Fanet",
     navGroupChat: "Eqimattami oqaloqatigiinneq",
@@ -105,6 +110,7 @@ export default defineMessages({
     descSettings: "Eqimattap atia, nassuiaataa, takussaanera, malittarisassai peerneqarneralu.",
     descBot: "AI-mik ikiorti eqimattami akisinnaasoq.",
     descMessenger: "Messenger-imi oqaloqatigiinneq eqimattami oqaloqatigiinnermut eqqunniaruk.",
+    descFacebookImport: "Siden, hvor gruppen flytter fra Facebook: tjekliste, status og afbrydelse.",
     descSubgroups: "Eqimattat ataaniittut pilersikkit aaqqissukkillu.",
     descTabs: "Fanet eqimattami takutinneqartut toqqakkit, soorlu pisussat allakkiallu.",
     descGroupChat: "Eqimattami oqaloqatigiinneq ikiguk, toqqarlugulu allagarsiussat pisussallu nutaat tassani avitsissanersut.",
@@ -122,8 +128,8 @@ export default defineMessages({
   },
   // Greenlandic not yet reviewed: shown in Danish (OSO-1646).
   klPending: [
-    "descBot", "descBroadcast", "descGroupChat", "descInvitations", "descMembers", "descMessenger",
+    "descBot", "descBroadcast", "descFacebookImport", "descGroupChat", "descInvitations", "descMembers", "descMessenger",
     "descModeration", "descRequests", "descSettings", "descSpam", "descStats", "descSubgroups",
-    "descTabs", "navRequests", "overview", "overviewTitle", "sectionContent", "sectionGroup",
+    "descTabs", "navFacebookImport", "navRequests", "overview", "overviewTitle", "sectionContent", "sectionGroup",
   ],
 });

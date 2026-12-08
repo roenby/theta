@@ -8,6 +8,7 @@ import { groupDocumentKey, useV1Group } from "@/lib/hooks/useGroupPage";
 import { useMyGroups } from "@/lib/hooks/useMyGroups";
 import { useCurrentUser } from "@/lib/hooks/useCurrentUser";
 import { useGroupBot } from "@/lib/hooks/useGroupBot";
+import { useFacebookImportNavAvailable } from "@/experiments/facebook-import/nav";
 import { useMessengerNavAvailable } from "@/experiments/messenger-import/groupChat";
 import { useQueryClient } from "@tanstack/react-query";
 import type { Group } from "@theta/api-client";
@@ -75,10 +76,10 @@ function icon(children: React.ReactNode) {
  * `/grupper/<slug>/admin` all read, so the three cannot drift apart. The
  * app's own list (`mobile/src/admin/`) keeps the same order.
  *
- * Four items are drawn on a condition besides the capability: Massepost only
+ * Five items are drawn on a condition besides the capability: Massepost only
  * for a group with sub-groups, Undergrupper only for a group that is not
- * itself one, Bot and Messenger-import only for a group in those experiments
- * (`adminSectionsFor`).
+ * itself one, Bot, Messenger-import and Flyt fra Facebook only for a group in
+ * those experiments (`adminSectionsFor`).
  */
 const ADMIN_SECTIONS: AdminSection[] = [
   {
@@ -264,6 +265,21 @@ const ADMIN_SECTIONS: AdminSection[] = [
           <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />,
         ),
       },
+      {
+        // experiments/facebook-import — the moving page, also after the admin
+        // has moved their own posts. `admin/facebook` leads to it.
+        label: "navFacebookImport",
+        description: "descFacebookImport",
+        path: "facebook",
+        requires: "administer",
+        icon: icon(
+          <>
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </>,
+        ),
+      },
     ],
   },
 ];
@@ -312,14 +328,15 @@ function permitted(items: NavItem[], group: Group): NavItem[] {
 /**
  * The sections this viewer may open, each with only the pages they may open,
  * and none left empty: a moderator gets Medlemmer and Indhold and nothing
- * else. `botAvailable` and `messengerAvailable` are the two experiments'
- * reads (`useBotNavAvailable`, `useMessengerNavAvailable`), which
- * `useAdminSections` asks.
+ * else. `botAvailable`, `messengerAvailable` and `facebookAvailable` are the
+ * three experiments' reads (`useBotNavAvailable`, `useMessengerNavAvailable`,
+ * `useFacebookImportNavAvailable`), which `useAdminSections` asks.
  */
 export function adminSectionsFor(
   group: Group | null | undefined,
   botAvailable = false,
   messengerAvailable = false,
+  facebookAvailable = false,
 ): AdminSection[] {
   if (!group) return [];
   // Groups nest three levels (OSO-1375, D2): Undergrupper is there while the
@@ -330,7 +347,8 @@ export function adminSectionsFor(
     (item.path !== "massepost" || (group.depth === 1 && group.subGroupCount > 0)) &&
     (item.path !== "undergrupper" || group.can.createSubGroup || group.subGroupCount > 0) &&
     (item.path !== "bot" || botAvailable) &&
-    (item.path !== "messenger" || messengerAvailable);
+    (item.path !== "messenger" || messengerAvailable) &&
+    (item.path !== "facebook" || facebookAvailable);
   return ADMIN_SECTIONS.map((section) => ({
     title: section.title,
     items: permitted(section.items.filter(shown), group),
@@ -375,11 +393,12 @@ export function useBotNavAvailable(slug: string | null, group?: Group | null): b
 /** The same rule for the Messenger import (OSO-1016): drawn once `GET /groups/{ref}/chat` says so. */
 export { useMessengerNavAvailable };
 
-/** `adminSectionsFor`, with the two experiments asked. */
+/** `adminSectionsFor`, with the three experiments asked. */
 export function useAdminSections(slug: string | null, group: Group | null | undefined): AdminSection[] {
   const botAvailable = useBotNavAvailable(slug, group);
   const messengerAvailable = useMessengerNavAvailable(slug, group);
-  return adminSectionsFor(group, botAvailable, messengerAvailable);
+  const facebookAvailable = useFacebookImportNavAvailable(slug, group);
+  return adminSectionsFor(group, botAvailable, messengerAvailable, facebookAvailable);
 }
 
 function SectionLabel({ children }: { children: React.ReactNode }) {

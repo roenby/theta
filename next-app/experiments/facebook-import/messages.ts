@@ -26,6 +26,7 @@ const da = {
   toGroup: "Gå til gruppen",
 
   bannerAction: "Importér min gruppedata fra Facebook",
+  bannerMine: "Din flytning fra Facebook",
 
   adminHeading: "Til dig som administrator",
   beforeTitle: "Før du beslutter dig",
@@ -226,6 +227,7 @@ const en: M = {
   onlyMembers: "Join the group first. Then you can bring your posts.",
   toGroup: "Go to the group",
   bannerAction: "Import my group data from Facebook",
+  bannerMine: "Your move from Facebook",
   adminHeading: "For you as admin",
   beforeTitle: "Before you decide",
   beforeItems: (verificationDate) => [

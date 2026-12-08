@@ -62,7 +62,10 @@ undo, are in `backend/src/experiments/facebook-import/README.md`.
 ## Touch points
 
 - `next-app/app/grupper/[slug]/facebook/page.tsx` — the page's route — delete
-- `next-app/app/grupper/[slug]/GroupFeedClient.tsx` — `<FacebookImportBanner>` under the invite card — remove the import and the element
+- `next-app/app/grupper/[slug]/GroupFeedClient.tsx` — `<FacebookImportBanner>` under the invite card (an invitation before moving, the way back after) — remove the import and the element
+- `next-app/app/grupper/[slug]/admin/facebook/page.tsx` — the admin menu's address, a redirect to the moving page — delete
+- `next-app/components/GroupAdminSidebar.tsx` — the "Flyt fra Facebook" admin menu item, shown when `useFacebookImportNavAvailable` (`nav.ts`) says so — remove the item, the import and the `facebookAvailable` argument of `adminSectionsFor` / `useAdminSections`
+- `next-app/lib/i18n/messages/cGroupAdmin.ts` — `navFacebookImport`, `descFacebookImport` and their `klPending` entries — remove the keys
 - `next-app/components/PostCard.tsx` — `<FromFacebookMark>` under a moved post's body (`post.importedFrom === "facebook"`) — remove the import and the element
 - `next-app/app/admin/experiments/page.tsx` + `next-app/lib/i18n/messages/admin.ts` — the group experiment toggle and its `facebookImport*` text — remove the entry and the keys
 - `next-app/experiments/messenger-import/lib/zip.ts`, `lib/facebook.ts` — the zip reader and `fixMojibake`, imported rather than copied — nothing to undo here; if the Messenger import is removed first, move these two files to `next-app/lib/` and point both imports there
